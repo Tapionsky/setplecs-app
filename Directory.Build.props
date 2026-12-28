@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <Version>0.9.0</Version>
+    <InformationalVersion>0.9.0</InformationalVersion>
+    <Company>Setplecs</Company>
+    <Product>Setplecs</Product>
+    <Copyright>Copyright (C) 2026 Tapionsky. GPL-3.0-only</Copyright>
+    <!-- The binaries do not carry the local path of whoever builds them (nor their user name). -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <!-- Allows building the WPF/WinForms projects from macOS or Linux (build only; running requires Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

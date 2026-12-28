@@ -1,0 +1,3 @@
+{ "name": "setplecs-brand-assets", "private": true, "type": "module",
+  "description": "Generates the brand assets of the application from design/ (no CDN, reproducible).",
+  "devDependencies": { "pngjs": "7.0.0" } }

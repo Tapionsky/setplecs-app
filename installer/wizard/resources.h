@@ -1,0 +1,5 @@
+#pragma once
+#define IDI_SETPLECS 1
+#define IDR_ONEST_REGULAR 101
+#define IDR_ONEST_SEMIBOLD 102
+#define IDR_ONEST_BOLD 103

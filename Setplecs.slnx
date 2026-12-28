@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Setplecs.App/Setplecs.App.csproj" />
+    <Project Path="src/Setplecs.Core/Setplecs.Core.csproj" />
+    <Project Path="src/Setplecs.Windows/Setplecs.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Setplecs.Core.Tests/Setplecs.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Setplecs.RdpProbe/Setplecs.RdpProbe.csproj" />
+  </Folder>
+</Solution>

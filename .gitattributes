@@ -1,0 +1,44 @@
+# Line ending normalization between macOS/Linux and Windows.
+# All text is stored with LF in the repository; on checkout, each type gets what it needs.
+* text=auto
+
+# Scripts that run in bash or inside Linux containers: always LF (they fail with CRLF).
+*.sh            text eol=lf
+lab/**          text eol=lf
+lab/ssh/rotate-hostkeys text eol=lf
+Dockerfile      text eol=lf
+*.yml           text eol=lf
+*.mjs           text eol=lf
+
+# Windows scripts: CRLF.
+*.cmd           text eol=crlf
+*.bat           text eol=crlf
+*.ps1           text eol=crlf
+
+# .NET code and projects: CRLF on Windows, LF elsewhere (text=auto); C# diff.
+*.cs            text diff=csharp
+*.xaml          text
+*.csproj        text
+*.props         text
+*.slnx          text
+*.wxs           text
+*.json          text
+*.md            text
+*.txt           text
+*.html          text
+*.js            text
+*.css           text
+
+# Binaries
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.bmp           binary
+*.pdf           binary
+*.zip           binary
+*.msi           binary
+*.dll           binary
+*.exe           binary
+*.db            binary

@@ -1,0 +1,26 @@
+#include "resources.h"
+#include <winver.h>
+IDI_SETPLECS ICON "../../src/Setplecs.App/Assets/brand/setplecs.ico"
+IDR_ONEST_REGULAR RCDATA "../../src/Setplecs.App/Assets/fonts/Onest-Regular.ttf"
+IDR_ONEST_SEMIBOLD RCDATA "../../src/Setplecs.App/Assets/fonts/Onest-SemiBold.ttf"
+IDR_ONEST_BOLD RCDATA "../../src/Setplecs.App/Assets/fonts/Onest-Bold.ttf"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Setplecs"
+      VALUE "FileDescription", "Setplecs setup wizard"
+      VALUE "ProductName", "Setplecs"
+      VALUE "OriginalFilename", "wizard.dll"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

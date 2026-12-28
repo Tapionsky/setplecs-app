@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- H0 · Minimal technical test of the embedded RDP desktop (WinForms + ActiveX mstscax.dll). Windows only. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RootNamespace>Setplecs.RdpProbe</RootNamespace>
+    <AssemblyName>Setplecs.RdpProbe</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Setplecs.Windows\Setplecs.Windows.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Our own dialog texts (they replace those of WixUI). Keep them short: the space in WixUI is fixed and clips. -->
+<WixLocalization Culture="en-US" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to [ProductName]" />
+  <String Id="WelcomeDlgDescription" Value="SSH, SFTP and remote desktop in a single application. Version [ProductVersion] will be installed for your user, without administrator permissions." />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Setup has finished" />
+  <String Id="ExitDialogDescription" Value="Press “Finish” to exit." />
+  <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}Ready to install [ProductName]" />
+  <String Id="VerifyReadyDlgInstallText" Value="Press “Install” to begin. Press “Back” to review the folder or “Cancel” to exit." />
+</WixLocalization>

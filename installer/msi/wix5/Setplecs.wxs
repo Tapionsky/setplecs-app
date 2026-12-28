@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Setplecs · MSI installer with the setup wizard (WiX 5, Windows). Built by installer\build-package.ps1.
+
+  - Per user, no administrator. Default folder %LOCALAPPDATA%\Programs\Setplecs (the recommended one), which can be
+    changed to any folder where the user can write. When updating, the chosen folder is reused.
+  - It only installs the published binaries: no inventory, settings, logs or credentials. The app creates its data in
+    %LOCALAPPDATA%\Setplecs when first opened; uninstalling does not delete it (same as the script).
+  - Variables: Version (x.y.z), SourceDir (published folder without .pdb), IconFile (setplecs.ico), UiDir (images),
+    WizardDll (installer\wizard\wizard.dll).
+
+  installer\msi\Setplecs.wxs is the version for wixl (macOS/Linux, without wizard). Both share the UpgradeCode and the
+  component GUIDs. NEVER CHANGE the UpgradeCode: it identifies the product across versions. The names under
+  HKCU\Software\Setplecs\Instalacion must not change either: updates read what earlier versions wrote there.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Setplecs"
+           Manufacturer="Setplecs"
+           Version="$(Version)"
+           UpgradeCode="C0D20F5D-180A-41C7-8457-FA7365276E3A"
+           Scope="perUser"
+           Language="1033"
+           Codepage="1252"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <SummaryInformation Description="Setplecs $(Version) · infrastructure access (SSH, SFTP, RDP)" Manufacturer="Setplecs" />
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes" IgnoreLanguage="yes"
+                  DowngradeErrorMessage="A newer version of Setplecs is already installed. Uninstall it before installing this one." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Launch Condition="VersionNT64" Message="Setplecs requires 64-bit Windows (x64)." />
+
+    <!-- The script installation (Install.cmd) uses the same default folder: they must not coexist. -->
+    <Property Id="SCRIPTINSTALL">
+      <RegistrySearch Id="FindScriptInstallation" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Setplecs"
+                      Name="UninstallString" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR NOT SCRIPTINSTALL"
+            Message="Setplecs was installed with the Install.cmd script. Uninstall it first from Settings › Apps (your data and credentials are kept) and run this installer again." />
+
+    <!-- When updating, the folder chosen in the previous installation. -->
+    <Property Id="PREVIOUSFOLDER">
+      <RegistrySearch Id="FindPreviousFolder" Root="HKCU" Key="Software\Setplecs\Instalacion" Name="Carpeta" Type="directory" />
+    </Property>
+    <SetProperty Action="RestoreFolder" Id="INSTALLFOLDER" Value="[PREVIOUSFOLDER]" After="AppSearch" Sequence="first" Condition="PREVIOUSFOLDER AND NOT INSTALLFOLDER" />
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="WIZARD" Secure="yes" />
+
+    <!-- When updating, if the desktop shortcut was turned off before, it is not created again. -->
+    <Property Id="PREVIOUSDESKTOP">
+      <RegistrySearch Id="FindPreviousDesktop" Root="HKCU" Key="Software\Setplecs\Instalacion" Name="AccesoEscritorio" Type="raw" />
+    </Property>
+    <SetProperty Action="RestoreDesktop" Id="DESKTOPSHORTCUT" Value="{}" After="AppSearch" Sequence="first" Condition="PREVIOUSFOLDER AND NOT PREVIOUSDESKTOP AND NOT WIZARD" />
+
+    <!-- Appearance in “Installed apps” -->
+    <Icon Id="SetplecsIcon" SourceFile="$(IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="SetplecsIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPCOMMENTS" Value="Data and credentials are kept when uninstalling." />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Setplecs" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <!-- Application files: everything published. -->
+    <ComponentGroup Id="CG.App" Directory="INSTALLFOLDER">
+      <Files Include="$(SourceDir)\**" />
+    </ComponentGroup>
+
+    <!-- Per-user control: HKCU key as KeyPath; removes the installation folder when uninstalling. It does not touch data or credentials. -->
+    <Component Id="cmpInstallDir" Directory="INSTALLFOLDER" Guid="6A0F2E6B-3B8E-4E0B-9D0B-8C6B7E3F1A01">
+      <RegistryValue Root="HKCU" Key="Software\Setplecs\Instalacion" Name="Carpeta" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      <RegistryValue Root="HKCU" Key="Software\Setplecs\Instalacion" Name="Version" Type="string" Value="$(Version)" />
+      <RemoveFolder Id="RemoveInstallDir" On="uninstall" />
+    </Component>
+
+    <Component Id="cmpStartShortcut" Directory="ProgramMenuFolder" Guid="6A0F2E6B-3B8E-4E0B-9D0B-8C6B7E3F1A02">
+      <Shortcut Id="StartShortcut" Name="Setplecs" Description="Setplecs · infrastructure access"
+                Target="[INSTALLFOLDER]Setplecs.exe" WorkingDirectory="INSTALLFOLDER" Icon="SetplecsIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Setplecs\Instalacion" Name="AccesoInicio" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Desktop shortcut: optional (check box in the folder window). -->
+    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+    <Component Id="cmpDesktopShortcut" Directory="DesktopFolder" Guid="6A0F2E6B-3B8E-4E0B-9D0B-8C6B7E3F1A03" Condition="DESKTOPSHORTCUT = 1">
+      <Shortcut Id="DesktopShortcut" Name="Setplecs" Description="Setplecs · infrastructure access"
+                Target="[INSTALLFOLDER]Setplecs.exe" WorkingDirectory="INSTALLFOLDER" Icon="SetplecsIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Setplecs\Instalacion" Name="AccesoEscritorio" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="Setplecs" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="CG.App" />
+      <ComponentRef Id="cmpInstallDir" />
+      <ComponentRef Id="cmpStartShortcut" />
+      <ComponentRef Id="cmpDesktopShortcut" />
+    </Feature>
+
+    <!--
+      Wizard: embedded user interface (installer\wizard). Windows Installer uses it when the MSI is opened with a double-click.
+      With /qn or /qb it is not loaded; if it could not open, the classic dialogs in SetplecsUI remain.
+    -->
+    <UI>
+      <EmbeddedUI Id="Wizard" Name="wizard.dll" SourceFile="$(WizardDll)" />
+    </UI>
+
+    <!-- Classic dialogs -->
+    <WixVariable Id="WixUIBannerBmp" Value="$(UiDir)\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(UiDir)\dialog.bmp" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Open Setplecs now" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <CustomAction Id="OpenSetplecs" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]Setplecs.exe&quot;" Return="asyncNoWait" Impersonate="yes" />
+    <UIRef Id="SetplecsUI" />
+  </Package>
+</Wix>

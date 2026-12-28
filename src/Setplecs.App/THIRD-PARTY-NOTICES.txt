@@ -1,0 +1,48 @@
+Setplecs - third-party components redistributed
+===============================================
+
+All resources are distributed locally (no CDN).
+
+- .NET 10 / WPF / Windows Forms (Microsoft) — MIT license. https://github.com/dotnet/runtime
+- Microsoft.Data.Sqlite — MIT. SQLitePCLRaw 2.1.13 (SourceGear, LLC) — Apache License 2.0. SQLite (e_sqlite3) — public domain.
+- Microsoft.Windows.SDK.NET and WinRT.Runtime (Microsoft) — Windows projection for .NET, Windows SDK terms.
+- BouncyCastle.Cryptography 2.7.0 (The Legion of the Bouncy Castle Inc.) — MIT. https://www.bouncycastle.org
+- SSH.NET (Renci.SshNet) 2026.0.1 — MIT. https://github.com/sshnet/SSH.NET
+- System.IO.Ports 10.0.15 (Microsoft) — MIT. https://github.com/dotnet/runtime
+- Microsoft.Data.SqlClient 7.1.2 (Microsoft) — MIT. https://github.com/dotnet/SqlClient
+- Microsoft.Data.SqlClient.SNI 7.1.2 (Microsoft) — not free software: Microsoft terms, text in licenses/Microsoft.Data.SqlClient.SNI.txt.
+  It is distributed unmodified and is not covered by the GPLv3 of Setplecs (see LICENSE-EXCEPTION.txt).
+- Microsoft.IdentityModel.* and System.IdentityModel.Tokens.Jwt 8.16.0 (Microsoft) — MIT. https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
+- Npgsql 10.0.4 (The Npgsql Development Team) — PostgreSQL License. https://github.com/npgsql/npgsql
+- MySqlConnector 2.6.2 (Bradley Grainger and contributors) — MIT. https://github.com/mysql-net/MySqlConnector
+- Microsoft.Web.WebView2 SDK 1.0.4370.26 — BSD-style Microsoft license, text in licenses/WebView2.txt. The WebView2 runtime (Microsoft Edge) comes with Windows 11 and is not included.
+- QRCoder 1.6.0 (Raffael Herrmann and contributors) — MIT. https://github.com/Shane32/QRCoder
+- xterm.js 6.0.0 and add-ons fit 0.11.0, search 0.16.0, unicode11 0.9.0 — MIT. Full text in Assets/terminal/vendor/LICENSE-xterm.txt.
+- Remote Desktop control (mstscax.dll) — Windows component; it is not redistributed, the one installed in the system is used.
+- Operating system logos (Themes/OsIcons.xaml) — paths from Simple Icons 16.39.0 (https://simpleicons.org), CC0 1.0,
+  converted to WPF geometry with tools/os-icons/gen-os-icons.js. Exceptions with their own license:
+    · Debian — Debian logo, © Software in the Public Interest, Inc., CC BY-SA 3.0 (https://www.debian.org/logos/).
+    · Rocky Linux — logo of the Rocky Enterprise Software Foundation, CC BY-SA 4.0.
+  The trademarks and logos (Ubuntu, Red Hat, AlmaLinux, CentOS, openSUSE, SUSE, Alpine Linux, Raspberry Pi, Linux/Tux, FreeBSD,
+  Apple, Fortinet, Cisco, MikroTik, Huawei, Proxmox, Arch Linux, Linux Mint, Kali Linux, Debian, Rocky Linux) belong to their
+  owners; Setplecs shows them only to identify the operating system of each device, without implying endorsement or affiliation.
+  Very dark colors are lightened for the dark theme. The Windows icon is Setplecs' own drawing (four panes).
+  The Fedora logo (its trademark terms restrict this use) and the VMware logo (only exists as a wordmark) are not included.
+- Settings gear icon (I.Settings in Themes/Theme.xaml) — “settings” path from Lucide (https://lucide.dev), ISC license,
+  © Lucide Contributors; copied as WPF geometry. The other interface icons are Setplecs' own drawings.
+
+- Onest font (Assets/fonts) — Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest), SIL Open Font License 1.1.
+  Full text in LICENSE-Onest-OFL.txt. It is also inside the setup wizard (wizard.dll).
+
+System fonts: Cascadia Mono and Segoe UI Variable come with Windows 11; they are not redistributed.
+
+The components under the MIT license are distributed under this condition: "Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall
+be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+Copyright notices: Copyright (c) .NET Foundation and Contributors; (c) Microsoft Corporation; (c) Renci 2010-2026; (c) 2016-2026 Bradley
+Grainger; (c) Raffael Herrmann; (c) 2000-2026 The Legion of the Bouncy Castle Inc. The other full texts are in the licenses folder.

@@ -1,0 +1,30 @@
+# Build output and packages (regenerated with dotnet build / installer/build-package.sh)
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+
+# Development environments
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tool dependencies (npm install in tools/brand)
+node_modules/
+
+# Lab: test keys and authorized_keys are generated with lab/setup-lab.sh
+lab/keys/
+lab/ssh/authorized_keys
+lab/.env
+
+# Local data from manual tests (SETPLECS_DATA_DIR)
+setplecs-test/
+*.setplecs-backup

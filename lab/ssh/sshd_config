@@ -1,0 +1,17 @@
+# Setplecs lab configuration (do not use in production)
+Port 22
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_rsa_key
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication yes
+UsePAM yes
+AcceptEnv LANG LC_*
+PrintMotd no
+ClientAliveInterval 30
+LogLevel VERBOSE
+Match User mfa
+    AuthenticationMethods keyboard-interactive
+Match all

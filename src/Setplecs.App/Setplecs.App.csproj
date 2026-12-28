@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Needed for WindowsFormsHost (RDP ActiveX control). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Setplecs</AssemblyName>
+    <RootNamespace>Setplecs.App</RootNamespace>
+    <ApplicationIcon>Assets\brand\setplecs.ico</ApplicationIcon>
+    <!-- WPF declares PerMonitorV2 in the manifest; warning WFO0003 applies to pure WinForms apps. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="QRCoder" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Setplecs.Core\Setplecs.Core.csproj" />
+    <ProjectReference Include="..\Setplecs.Windows\Setplecs.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\brand\*.png" />
+    <Resource Include="Assets\brand\setplecs.ico" />
+    <Resource Include="Assets\fonts\*.ttf" />
+    <Content Include="Assets\terminal\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- License of Setplecs (GPLv3 with an additional permission) and license texts of the components that require including them. -->
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\LICENSE-EXCEPTION.txt" Link="LICENSE-EXCEPTION.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="licenses\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\fonts\OFL-Onest.txt" Link="LICENSE-Onest-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
